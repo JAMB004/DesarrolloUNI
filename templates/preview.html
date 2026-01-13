@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block contenido %}
+
+<h2>Reporte: {{ tipo }}</h2>
+
+<table border="1">
+<tr>
+    {% for col in datos[0].keys() %}
+        <th>{{ col }}</th>
+    {% endfor %}
+</tr>
+
+{% for fila in datos %}
+<tr>
+    {% for col in fila.values() %}
+        <td>{{ col }}</td>
+    {% endfor %}
+</tr>
+{% endfor %}
+</table>
+
+<br>
+
+<a href="/reportes/pdf/{{ tipo }}">Exportar PDF</a> |
+<a href="/reportes/excel/{{ tipo }}">Exportar Excel</a>
+
+{% endblock %}

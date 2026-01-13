@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block contenido %}
+
+<h2>Factura - Cliente: {{ cliente.nombre }}</h2>
+
+<form action="/factura/agregar" method="POST">
+    <input type="hidden" name="id_cliente" value="{{ cliente.id_cliente }}">
+
+    <label>Producto:</label>
+    <select name="producto">
+        {% for p in productos %}
+        <option value="{{ p.id_producto }}">
+            {{ p.nombre }} - Stock: {{ p.stock }} - ${{ p.precio_venta }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Cantidad:</label>
+    <input type="number" name="cantidad" min="1">
+
+    <button type="submit">Agregar</button>
+</form>
+
+
+<h3>Productos agregados:</h3>
+<table border="1">
+<tr>
+<th>Producto</th>
+<th>Cantidad</th>
+<th>Precio</th>
+<th>Subtotal</th>
+<th></th>
+</tr>
+
+{% for item in factura %}
+<tr>
+<td>{{ item.nombre }}</td>
+<td>{{ item.cantidad }}</td>
+<td>{{ item.precio }}</td>
+<td>{{ item.subtotal }}</td>
+<td><a href="/factura/eliminar/{{ loop.index0 }}">X</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<form action="/factura/finalizar/{{ cliente.id_cliente }}" method="POST">
+    <button type="submit">Finalizar Venta</button>
+</form>
+
+{% endblock %}

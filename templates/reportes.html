@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block contenido %}
+
+<h2>Reportes</h2>
+
+<form action="/reportes" method="POST">
+    <label>Seleccione un reporte:</label>
+    <select name="tipo">
+        <option value="proveedores">Proveedores</option>
+        <option value="clientes">Clientes</option>
+        <option value="compras">Compras</option>
+        <option value="productos">Productos</option>
+        <option value="ventas">Ventas</option>
+    </select>
+
+    <button type="submit">Ver Reporte</button>
+</form>
+
+{% endblock %}

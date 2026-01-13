@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block contenido %}
+
+<h2>Compras</h2>
+
+<form method="post" class="card">
+
+    <label>Proveedor</label>
+    <select id="proveedor" name="proveedor" required>
+        <option value="">Seleccione</option>
+        {% for p in proveedores %}
+            <option value="{{ p[0] }}">{{ p[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Producto</label>
+    <select id="producto" name="producto" required></select>
+
+    <br>
+    <label>Cantidad</label>
+    <input type="number" name="cantidad" id="cantidad" min="1" required>
+
+    <label>Precio unitario</label>
+    <input type="text" name="precio_unitario" id="precio" readonly>
+
+    <label>Total</label>
+    <input type="text" id="total" readonly>
+
+    <button type="submit">Guardar compra</button>
+</form>
+
+<h3>Compras anteriores</h3>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Proveedor</th>
+        <th>Fecha</th>
+        <th>Total</th>
+    </tr>
+    {% for c in historial %}
+    <tr>
+        <td>{{ c[0] }}</td>
+        <td>{{ c[1] }}</td>
+        <td>{{ c[2] }}</td>
+        <td>${{ c[3] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script>
+document.getElementById("proveedor").addEventListener("change", function () {
+    fetch("/productos_por_proveedor/" + this.value)
+        .then(r => r.json())
+        .then(data => {
+            let prod = document.getElementById("producto");
+            prod.innerHTML = "";
+            data.productos.forEach(p => {
+                let opt = document.createElement("option");
+                opt.value = p[0];
+                opt.text = p[1];
+                opt.dataset.precio = p[2];
+                prod.appendChild(opt);
+            });
+        });
+});
+
+document.getElementById("producto").addEventListener("change", function () {
+    let precio = this.selectedOptions[0].dataset.precio;
+    document.getElementById("precio").value = precio;
+});
+
+document.getElementById("cantidad").addEventListener("input", function () {
+    let cantidad = this.value;
+    let precio = document.getElementById("precio").value;
+    document.getElementById("total").value = (cantidad * precio).toFixed(2);
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Entorno virtual (si lo tienes)
+venv/
+env/
+
+# Variables de entorno
+.env
+
+# Archivos del sistema
+.DS_Store
+*.swp

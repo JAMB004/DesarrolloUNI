@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistema Tienda</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Tienda</h2>
+
+        <a href="/proveedores">Proveedores</a>
+        <a href="/productos">Productos</a>
+        <a href="/compras">Compras</a>
+        <a href="/inventario">Inventario</a>
+        <a href="/ventas">Ventas</a>
+        <li><a href="/reportes">Reportes</a></li>
+
+
+        <a href="/logout" class="logout">Salir</a>
+        
+
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="content">
+        {% block contenido %}{% endblock %}
+    </div>
+
+</div>
+
+</body>
+</html>

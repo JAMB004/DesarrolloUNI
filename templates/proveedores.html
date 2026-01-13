@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<h2>Proveedores</h2>
+
+<div class="card">
+    <h3>Agregar proveedor</h3>
+
+    <form method="post">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="text" name="telefono" placeholder="Teléfono" required>
+        <button type="submit">Agregar</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Lista de proveedores</h3>
+
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Acción</th>
+        </tr>
+
+        {% for p in proveedores %}
+        <tr>
+            <form method="post" action="/proveedor/editar/{{ p[0] }}">
+                <td>
+                    <input type="text" name="nombre" value="{{ p[1] }}">
+                </td>
+                <td>
+                    <input type="text" name="telefono" value="{{ p[2] }}">
+                </td>
+                <td>
+                    <button class="edit">Guardar</button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

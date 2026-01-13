@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block contenido %}
+
+<h2>Comprobante</h2>
+
+<p>Cliente: {{ venta.nombre }}</p>
+<p>CI: {{ venta.ci }}</p>
+<p>Fecha: {{ venta.fecha_venta }}</p>
+<hr>
+
+<table border="1">
+<tr>
+<th>Producto</th>
+<th>Cantidad</th>
+<th>Precio</th>
+<th>Total</th>
+</tr>
+
+{% for d in detalles %}
+<tr>
+<td>{{ d.nombre }}</td>
+<td>{{ d.cantidad }}</td>
+<td>{{ d.precio_unitario }}</td>
+<td>{{ d.cantidad * d.precio_unitario }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Total: ${{ venta.total }}</h3>
+
+<a href="/ventas">Nueva venta</a>
+
+{% endblock %}

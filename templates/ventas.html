@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Ventas{% endblock %}
+
+{% block contenido %}
+
+<h2 class="mt-4">Ventas</h2>
+
+<div class="card p-4 mt-3">
+
+    <form action="/ventas/buscar" method="POST">
+
+        <label for="ci">Buscar cliente por CI:</label>
+        <input type="text" name="ci" required class="form-control">
+
+        <button class="btn btn-primary mt-3">
+            Buscar cliente
+        </button>
+
+    </form>
+
+    {% if nuevo %}
+        <hr>
+        <h4>Registrar nuevo cliente</h4>
+
+        <form action="/ventas/nuevo" method="POST">
+
+            <input type="hidden" name="ci" value="{{ ci }}">
+
+            <label>Nombre:</label>
+            <input type="text" name="nombre" required class="form-control">
+
+            <label>Teléfono:</label>
+            <input type="text" name="telefono" required class="form-control">
+
+            <button class="btn btn-success mt-3">
+                Registrar cliente
+            </button>
+
+        </form>
+    {% endif %}
+
+</div>
+
+{% endblock %}

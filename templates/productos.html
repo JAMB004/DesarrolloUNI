@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<h2>Productos</h2>
+
+<div class="card">
+    <h3>Agregar producto</h3>
+
+    <form method="post">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="text" name="descripcion" placeholder="Descripción" required>
+        <input type="number" step="0.01" name="precio_compra" placeholder="Precio compra" required>
+        <input type="number" step="0.01" name="precio_venta" placeholder="Precio venta" required>
+
+        <select name="id_proveedor" required>
+            {% for pr in proveedores %}
+                <option value="{{ pr[0] }}">{{ pr[1] }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Agregar</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Lista de productos</h3>
+
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Compra</th>
+            <th>Venta</th>
+            <th>Proveedor</th>
+            <th>Acción</th>
+        </tr>
+
+        {% for p in productos %}
+        <tr>
+            <form method="post" action="/producto/editar/{{ p[0] }}">
+                <td><input type="text" name="nombre" value="{{ p[1] }}"></td>
+                <td><input type="text" name="descripcion" value="{{ p[2] }}"></td>
+                <td><input type="number" step="0.01" name="precio_compra" value="{{ p[3] }}"></td>
+                <td><input type="number" step="0.01" name="precio_venta" value="{{ p[4] }}"></td>
+
+                <td>
+                    <select name="id_proveedor">
+                        {% for pr in proveedores %}
+                            <option value="{{ pr[0] }}"
+                                {% if pr[1] == p[5] %}selected{% endif %}>
+                                {{ pr[1] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </td>
+
+                <td>
+                    <button class="edit">Guardar</button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}
